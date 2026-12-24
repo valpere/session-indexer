@@ -27,18 +27,17 @@ reviewers:
       model: deepseek-v4.1-flash:cloud    # DeepSeek thinking — primary deliberation
       think: true
     round_2:
-      model: glm-5.2:cloud                # Zhiyu AI thinking — SWE-Bench Pro SOTA, family diversity
+      model: glm-5.4:cloud                # Zhiyu AI thinking — family diversity (glm-5.2 retires 2027-01-07)
       think: true
     round_3:
       model: gemma4:31b-cloud             # Google thinking-capable, run with think:false here — different family for arch diversity
       think: false
     # Alternatives (rotate in if a primary stops responding well):
-    #   kimi-k2.7-code:cloud       — Moonshot, deeper deliberation but ~6× slower
+    #   mimo-v2.6-flash:cloud      — Xiaomi, different family
     #   deepseek-v3.2:cloud        — 671B sparse-attn, GPT-5-class reasoning
-    #   glm-5.1:cloud              — SWE-Bench Pro SOTA reasoning (superseded by glm-5.2)
+    #   glm-5.1:cloud              — SWE-Bench Pro SOTA reasoning (superseded by glm-5.4)
     #   nemotron-3-ultra:cloud     — high-throughput reasoning, long-running agent workflows
     #   devstral-small-2:24b-cloud — fast SWE-Bench specialist
-    #   kimi-k2.6:cloud            — long-horizon coding, multimodal
     #   qwen3-coder-next:cloud     — DO NOT USE with think:false; outputs [] in 2 tokens without reviewing
 
   ollama_local:

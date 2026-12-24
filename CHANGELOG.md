@@ -12,6 +12,10 @@ full per-PR history.
 
 ## [Unreleased]
 
+### Changed
+- `distill` default model is `deepseek-v4.1-flash:cloud` (was `glm-5.2:cloud`, which Ollama
+  Cloud retires on 2027-01-07).
+
 ### Security
 - Built with Go 1.26.12 (was 1.26.11): fixes stdlib GO-2026-7049, GO-2026-7051 and
   GO-2026-7052 (`net/http`).

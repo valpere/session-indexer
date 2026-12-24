@@ -451,7 +451,7 @@ Ollama REST call:
 ```
 POST http://localhost:11434/api/generate   (default; override with OLLAMA_HOST)
 {
-  "model": "glm-5.2:cloud",    (default; override with OLLAMA_DISTILL_MODEL env
+  "model": "deepseek-v4.1-flash:cloud",    (default; override with OLLAMA_DISTILL_MODEL env
                                  or --model flag — a chat/generate model,
                                  distinct from bge-m3:latest; must be pulled
                                  separately)

@@ -61,8 +61,7 @@ func TestDistillParsesFacts(t *testing.T) {
 
 // TestDistillParsesFencedFacts verifies a response wrapped in a markdown
 // ```json fence still parses — observed from gemma4:31b-cloud, which
-// ignores the "format":"json" request parameter. glm-5.2:cloud does not do
-// this, so this guards against a model swap silently breaking every chunk.
+// ignores the "format":"json" request parameter. This guards against a model swap silently breaking every chunk.
 func TestDistillParsesFencedFacts(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Write([]byte(`{"response":"` +
@@ -983,5 +982,12 @@ func TestRunRespectsContextCap(t *testing.T) {
 	}}
 	if _, err := Run(context.Background(), d, overCap, Config{Threshold: 0.7, ContextCap: 1}); err != nil {
 		t.Fatalf("Run over cap: %v", err)
+	}
+}
+
+func TestDefaultDistillModel(t *testing.T) {
+	t.Setenv("OLLAMA_DISTILL_MODEL", "")
+	if got, want := NewClient().model, "deepseek-v4.1-flash:cloud"; got != want {
+		t.Fatalf("default model = %q, want %q", got, want)
 	}
 }
