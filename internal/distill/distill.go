@@ -63,7 +63,7 @@ type Client struct {
 //
 //	OLLAMA_HOST          — base URL (default: http://localhost:11434);
 //	                        if value has no scheme, http:// is prepended
-//	OLLAMA_DISTILL_MODEL — chat/generate model (default: glm-5.2:cloud);
+//	OLLAMA_DISTILL_MODEL — chat/generate model (default: deepseek-v4.1-flash:cloud);
 //	                        distinct from OLLAMA_MODEL (embeddings) — must
 //	                        be pulled separately
 func NewClient() *Client {
@@ -84,7 +84,7 @@ func NewClientWithModel(modelOverride string) *Client {
 		model = os.Getenv("OLLAMA_DISTILL_MODEL")
 	}
 	if model == "" {
-		model = "glm-5.2:cloud"
+		model = "deepseek-v4.1-flash:cloud"
 	}
 	return NewClientURL(baseURL, model)
 }
@@ -190,7 +190,7 @@ func (c *Client) Distill(ctx context.Context, chunks []string, existing []intern
 
 // stripMarkdownFence removes a wrapping ```json ... ``` (or bare ``` ... ```)
 // fence some models emit despite "format":"json" — observed with
-// gemma4:31b-cloud; glm-5.2:cloud does not do this. A no-op on plain JSON.
+// gemma4:31b-cloud. A no-op on plain JSON.
 func stripMarkdownFence(s string) string {
 	s = strings.TrimSpace(s)
 	if !strings.HasPrefix(s, "```") {

@@ -250,7 +250,7 @@ environment variables:
 |---|---|---|
 | `OLLAMA_HOST` | `http://localhost:11434` | Ollama base URL (scheme optional: `localhost:11434` works) |
 | `OLLAMA_MODEL` | `bge-m3:latest` | Embedding model name |
-| `OLLAMA_DISTILL_MODEL` | `glm-5.2:cloud` | Chat/generate model used by `distill` — distinct from `OLLAMA_MODEL`, must be pulled separately (`ollama pull glm-5.2:cloud` or your chosen model). Override per-invocation with `distill --model <name>` (wins over the env var). |
+| `OLLAMA_DISTILL_MODEL` | `deepseek-v4.1-flash:cloud` | Chat/generate model used by `distill` — distinct from `OLLAMA_MODEL`, must be pulled separately (`ollama pull deepseek-v4.1-flash:cloud` or your chosen model). Override per-invocation with `distill --model <name>` (wins over the env var). |
 
 `mine` runs with a 50s `context.Context` deadline (headroom under the 60s
 Stop-hook budget): storing is fast and unconditional; embedding respects the
