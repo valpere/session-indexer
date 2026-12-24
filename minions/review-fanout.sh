@@ -12,10 +12,12 @@ load_env_key OLLAMA_API_KEY
 url=$(grep '^ollama_api_url:' $CFG | awk '{print $2}')
 
 diff=$(gh pr diff "$PR")
-if gh pr diff "$PR" --name-only | grep -qvE '\.(md|ya?ml|toml)$|^docs/|^\.gitignore$'; then
+docs=$SKILL/docs-prompt.txt
+[[ -f $docs ]] || docs=$HOME/.claude/skills/fix-review/docs-prompt.txt
+if gh pr diff "$PR" --name-only | grep -qvE '\.(md|ya?ml|toml)$|^docs/|^\.gitignore$' || [[ ! -f $docs ]]; then
   tpl=$(awk '/^\*\*Prompt template\*\*/{f=1;next} f&&/^```$/{if(body)exit; body=1;next} body' $SKILL/SKILL.md)
 else
-  tpl=$(cat $SKILL/docs-prompt.txt)
+  tpl=$(cat "$docs")
 fi
 [[ $tpl == *'{DIFF}'* && -n $diff ]] || { echo "no prompt template or empty diff" >&2; exit 1; }
 context=$(head -150 CLAUDE.md)
