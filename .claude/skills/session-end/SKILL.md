@@ -1,6 +1,6 @@
 ---
 name: session-end
-description: Write or show a manual handoff (.claude/session-state.md) for continuing work in a fresh context. Read only on explicit request; never injected automatically. Usage: /session-end [show]
+description: 'Write or show a manual handoff (.claude/session-state.md) for continuing work in a fresh context. Read only on explicit request; never injected automatically. Usage: /session-end [show]'
 ---
 
 # /session-end
