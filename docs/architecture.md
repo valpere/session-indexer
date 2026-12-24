@@ -527,7 +527,7 @@ session-indexer/
 │   │   └── _lib/hook-common.sh  — logging + indexing whitelist (jq/bash, no python3)
 │   ├── settings.local.json
 ├── .gitignore
-├── go.mod                   — go 1.26.11
+├── go.mod                   — go 1.26.12
 └── Makefile
 ```
 
