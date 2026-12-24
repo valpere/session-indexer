@@ -85,6 +85,10 @@ There is no `SessionStart` hook: nothing is injected at session start. Continue 
 
 > Note: in Claude Code 2.1.x, multiple **top-level** `Stop` array entries are not all fired — only the first runs. Put multiple Stop commands in the **same** entry's `hooks` array (the structure used here).
 
+## Minions
+
+Repeated agent-only actions have helpers in `minions/` (index: `minions/TOOLS.md`); scratch goes to `tmp/`. Nothing the service depends on may live in `minions/`.
+
 ## Before Any Commit on a Feature/Chore Branch
 
 There is no dedicated "commit" skill in this project — ad hoc commit
