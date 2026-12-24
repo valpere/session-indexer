@@ -12,6 +12,10 @@ full per-PR history.
 
 ## [Unreleased]
 
+### Security
+- Built with Go 1.26.12 (was 1.26.11): fixes stdlib GO-2026-7049, GO-2026-7051 and
+  GO-2026-7052 (`net/http`).
+
 ### Removed
 - Session-state hooks `session-end.sh`, `session-last.sh`, `session-recall.sh` and the
   `.claude/session-checkpoint.json` they maintained: nothing is injected at session start.
