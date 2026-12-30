@@ -71,3 +71,5 @@ sbin/
 .claude/session-checkpoint.json
 .claude/session-checkpoint.json.lock
 .claude/session-state.md
+
+.agent
